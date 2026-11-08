@@ -7,7 +7,7 @@ Erstes Stück der Konzepte-Reihe **„Umstauen: Untergrenze und Suche“** für 
 
 ## Warum dieses Problem
 
-Beim Umstauen entscheidet **das Wohin**, wie oft man später wieder anfassen muss. Eine einfache Regel, die die bekannte Reihenfolge nutzt („engste Passung“), kommt dem Optimum meist sehr nahe, trifft es aber nicht immer, und ohne eine Untergrenze weiß man nie, wie weit es noch ist. Die Demo zeigt beides: wie gut die einfache Regel ist und an welcher kleinen Bucht sie scheitert.
+Beim Umstauen entscheidet **das Wohin**, wie oft man später wieder anfassen muss. Eine einfache Regel, die die bekannte Reihenfolge nutzt („engste Passung“), kommt dem Optimum bei 2 und 3 Lagen sehr nahe, bei 4 Lagen weniger, trifft es nicht immer, und ohne Untergrenze oder exakte Suche weiß man nicht, wie weit es noch ist. Die Demo zeigt beides: wie gut die einfache Regel ist und an welcher kleinen Bucht sie scheitert.
 
 ## Modell
 
@@ -41,12 +41,12 @@ Alle Zahlen sind Messungen an den festen Buchten 0 bis 99 je Einstellung (Python
 
 | Frage | Befund |
 |---|---|
-| **Wie gut ist die einfache Regel?** | In allen neun Einstellungen gilt: engste Passung vor niedrigstem Stapel vor Zufall, sowohl bei den Buchten mit Optimum als auch beim mittleren Mehraufwand. Bei 4 × 3 braucht die engste Passung im Mittel 0,11 Hübe über dem Optimum, der niedrigste Stapel 1,17, der Zufall 3,01. |
+| **Wie gut ist die einfache Regel?** | In allen neun Einstellungen gilt: engste Passung vor niedrigstem Stapel vor Zufall beim mittleren Mehraufwand und, außer bei 5 × 4 (dort beide 0 von 100), auch bei den Buchten mit Optimum. Bei 4 × 3 braucht die engste Passung im Mittel 0,11 Hübe über dem Optimum, der niedrigste Stapel 1,17, der Zufall 3,01. |
 | **Wie viel liegt an den Lagen?** | Bei 3, 4 und 5 Stapeln fällt der Anteil der Buchten mit Optimum bei der engsten Passung mit den Lagen (bei 4 Stapeln: 100, 91, 52 von 100 bei 2, 3 und 4 Lagen). |
 | **Ist der Unterschied zum niedrigsten Stapel mehr als Rauschen?** | Bei 4 × 3 spart die engste Passung im Mittel 1,06 Hübe je Bucht, gepaart über dieselben Buchten rund 8,9 Standardfehler: klar. |
 | **Gibt es kleine Buchten, an denen die engste Passung scheitert?** | Ja: 3 Stapel × 2 Lagen mit den Stapeln (3, 6), (2, 4), (1, 5) von unten nach oben. Unter allen 120 Buchten dieser Größe (bis auf Vertauschen der Stapel) ist es die einzige; Optimum 4, engste Passung 5, Untergrenze 3. Es gibt genau eine Hubfolge mit 4 Hüben; sie setzt die 5 zweimal um. |
 | **Wie weit trägt die Untergrenze?** (Ausblick auf Stück 2) | Sie trifft das Optimum bei 2 Lagen in 67 bis 70 von 100 Buchten, bei 3 Lagen in 19 bis 25 und bei 4 Lagen in 1 bis 4. Die mittlere Lücke liegt bei 2 Lagen bei 0,30 bis 0,33 Hüben, bei 3 Lagen bei 1,25 bis 1,52 und bei 4 Lagen bei 3,00 bis 3,24 (größte Lücke 4 bei 3 Lagen, 7 bis 8 bei 4 Lagen). Gemessen nur an vollen Buchten. |
-| **Gibt es schon sortierte Buchten?** | Nur bei 2 Lagen: Optimum 0 in 19, 6 und 3 von 100 Buchten bei 3, 4 und 5 Stapeln, bei 3 und 4 Lagen nie. |
+| **Gibt es schon sortierte Buchten?** | In diesen 100 Buchten gibt es sortierte nur bei 2 Lagen (Optimum 0 in 19, 6 und 3 von 100 Buchten bei 3, 4 und 5 Stapeln); bei 3 und 4 Lagen kam keine vor, sie sind dort aber nur selten, nicht unmöglich (Anteil 1/216 bei 3 × 3). |
 | **Hängt „Niedrigster Stapel“ von der Gleichstandsregel ab?** | Kaum: bei umgekehrter Gleichstandsregel (größter statt kleinster Index) 6,98 gegen 7,00 Hübe im Mittel bei 4 × 3 und 13,83 gegen 13,73 bei 4 × 4. |
 
 **Presets** (Eigenschaften in `tests/test_presets.py` und `tests/test_claims.py`): „Alltag“ (4 × 3, Bucht 11: Optimum 5, engste Passung 5, niedrigster Stapel 9, Zufall 8), „Das kleinste Gegenbeispiel“ (3 × 2, Bucht 6, Optimum 4, engste Passung 5), „Hoch gestapelt“ (4 × 4, Bucht 9: Optimum 10, engste Passung 11, niedrigster Stapel 16, Zufall 13), „Schon sortiert“ (3 × 2, Bucht 0: kein Hub).

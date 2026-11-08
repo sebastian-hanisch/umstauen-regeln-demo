@@ -92,11 +92,11 @@ def verdict_counterexample(tight_moves: int, optimum: int, lower: int, often: li
     extra = ""
     if len(often) == 1:
         c, n = often[0]
-        extra = f" In der optimalen Folge wird der Container {c} {times(n)} bewegt, damit die übrigen ohne Umweg wegkommen."
+        extra = f" In der optimalen Folge wird der Container {c} {times(n)} bewegt."
     elif often:
         extra = " In der optimalen Folge werden mehrere Container mehrfach bewegt: " + ", ".join(f"{c} ({times(n)})" for c, n in often) + "."
     return "warning", (f"Die engste Passung braucht {tight_moves} Hübe, das Optimum ist {optimum} (bewiesen), die Untergrenze liegt bei {lower}."
-                       f" Eine Regel, die jeden Blocker einmal setzt und nie zurückblickt, sieht das nicht.{extra}")
+                       f" Eine Regel, die nur den Zustand jetzt ansieht, erkennt nicht, dass es sich hier lohnt, einen Container ein zweites Mal zu bewegen.{extra}")
 
 
 def step_lines(trace: A.Trace) -> list[str]:
