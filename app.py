@@ -68,7 +68,7 @@ with st.container(key="kopf"):
     st.title("📦 Zielstapel wählen: Umstauen mit bekannter Abrufreihenfolge")
 st.markdown(
     """
-In einer **Bucht** stehen Container in Stapeln, nur der oberste ist erreichbar. Sie werden in einer **bekannten Reihenfolge** abgerufen. Liegt der nächste nicht oben, müssen die Container darüber **umgestapelt** werden, jeder **Hub** kostet. Entscheidend ist, **wohin** sie kommen: Wer einen Container auf einen später gebrauchten setzt, muss ihn vielleicht gleich wieder anfassen. Die Demo vergleicht drei Regeln für den Zielstapel mit dem **bewiesenen Optimum**.
+In einer **Bucht** stehen Container in Stapeln, nur der oberste ist erreichbar. Sie werden in einer **bekannten Reihenfolge** abgerufen. Liegt der nächste nicht oben, müssen die Container darüber **umgestapelt** werden, jeder **Hub** kostet. Entscheidend ist, **wohin** sie kommen: Wer einen Container auf einen früher gebrauchten setzt, muss ihn noch einmal anfassen. Die Demo vergleicht drei Regeln für den Zielstapel mit dem **bewiesenen Optimum**.
 
 Weiter unten: die Abschnitte **🔬 Experiment** (100 feste Buchten, die Zahl der Lagen, das kleinste Gegenbeispiel), **🚧 Wo die Annahmen enden** und der Expander **📐 Mathematische Formulierung**. Dies ist das erste Stück der Reihe „Umstauen: Untergrenze und Suche“; die Frage, woher man weiß, wie weit das Optimum noch ist, führt zum nächsten.
 """
@@ -79,7 +79,7 @@ with st.expander("So funktioniert das Umstauen", expanded=True):
         """
 1. **Nächster Abruf:** Die Container haben Nummern, 1 kommt zuerst dran. Liegt die nächste Nummer oben auf ihrem Stapel, wird sie ohne Kosten entnommen.
 2. **Blocker umstapeln:** Sonst werden die Container darüber nacheinander (oberster zuerst) auf einen anderen Stapel mit Platz gesetzt. Jeder Hub kostet 1. Nur die Container über dem gesuchten werden bewegt.
-3. **Die Regel wählt den Zielstapel:** *Engste Passung* nimmt den Stapel, auf dem der Container nichts blockiert und dessen frühester Abruf ihm am nächsten liegt; *Niedrigster Stapel* den mit den wenigsten Containern; *Zufall* irgendeinen mit Platz.
+3. **Die Regel wählt den Zielstapel:** *Engste Passung* nimmt den Stapel, auf dem der Container nichts blockiert und dessen frühester Abruf ihm am nächsten liegt (gibt es keinen solchen, den Stapel, dessen frühester Abruf am spätesten ist); *Niedrigster Stapel* den mit den wenigsten Containern; *Zufall* irgendeinen mit Platz.
 4. **Das Optimum:** Eine Suche über alle Möglichkeiten findet die kleinste Zahl von Hüben und beweist sie. Wie sie arbeitet, zeigen spätere Stücke der Reihe; hier ist sie der Maßstab.
         """
     )
@@ -208,7 +208,7 @@ st.markdown(
 | **Die ganze Abrufreihenfolge ist vorab bekannt** | Bei unbekannter oder nur geschätzter Reihenfolge fehlt der Regel ihre Grundlage; die Rangfolge der Regeln kann sich ändern. | spätere Stücke der Reihe (unbekannte Abrufreihenfolge, Einlagern) |
 | **Nur Container über dem gesuchten werden bewegt** | Wer auch andere bewegen darf, kann manchmal Hübe sparen; hier nicht gemessen. | spätere Stücke der Reihe |
 | **Volle Buchten, Höchsthöhe = Lagen + 2** | Bei teilgefüllten Buchten oder anderer Höchsthöhe gelten die gemessenen Anteile nicht; die Höchsthöhe ist eine Annahme dieser Demo. | – |
-| **Die Regel schaut nur auf den Zustand jetzt** | Sie sieht nicht, dass ein Container später noch einmal gebraucht wird (siehe das kleinste Gegenbeispiel). | Untergrenze und Suche in den nächsten Stücken |
+| **Die Regel schaut nur auf den Zustand jetzt** | Sie sieht nicht, dass sie einen Container später noch einmal bewegen muss (siehe das kleinste Gegenbeispiel). | Untergrenze und Suche in den nächsten Stücken |
 | **Zahlen aus Zufallsbuchten** | Die Anteile sind Größenordnungen aus 100 festen Buchten je Zelle, keine Messung an einem echten Terminal oder Lager. | – |
 """
 )
@@ -228,7 +228,7 @@ with st.expander("📐 Mathematische Formulierung"):
 
 **Optimum.** Iterative Vertiefung über das Hub-Budget, beginnend bei der Untergrenze, bis zur Lösung der engsten Passung (eine gültige Lösung, also eine obere Schranke). Je Budget wird gefragt, ob eine Fortsetzung mit höchstens so vielen Hüben existiert; Zustände werden bis auf Vertauschen der Stapel gemerkt, Teilbäume mit mehr blockierenden Containern als Budget fallen weg. Das erste machbare Budget ist das Optimum.
 
-**Literatur.** Das Problem heißt in der Literatur Block Relocation Problem (auch Container Relocation Problem). Eine Klassifikation verwandter Stapelprobleme geben Lehnfeld und Knust, European Journal of Operational Research 239(2), 2014, S. 297–312 (Fundstelle geprüft, Volltext nicht gelesen). Die Regel „Engste Passung“ ist eine eigene Beschreibung dieser Demo; ob und unter welchem Namen sie in der Literatur steht, wurde nicht geprüft.
+**Literatur.** Das Problem heißt in der Literatur Container Relocation Problem, auch Block Relocation Problem ([Galle u. a., arXiv 1703.04769](https://arxiv.org/abs/1703.04769)). Dort (Abschnitt 2.1.2) steht die Zielstapel-Regel „Expected Minmax“; bei vollständig bekannter Reihenfolge sind ihre beiden Fälle die der „engsten Passung“. Nach Galle u. a. knüpft sie an die MinMax-Regel von Caserta, Schwarze und Voß (2012) an und verallgemeinert sie; die Untergrenze über blockierende Container schreiben sie Kim und Hong (2006) zu. „Engste Passung“ ist der Name dieser Demo.
         """
     )
 

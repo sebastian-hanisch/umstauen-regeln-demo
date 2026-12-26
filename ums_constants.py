@@ -2,7 +2,7 @@
 
 STACKS_MIN, STACKS_MAX, DEFAULT_STACKS = 3, 5, 4          # Zahl der Stapel
 LAYERS_MIN, LAYERS_MAX, DEFAULT_LAYERS = 2, 4, 3          # Anfangsfüllung je Stapel (Lagen)
-EXTRA_LAYERS = 2                                          # Höchsthöhe = Lagen + 2 (Annahme dieser Demo, nicht aus der Literatur)
+EXTRA_LAYERS = 2                                          # Höchsthöhe = Lagen + 2 (Annahme dieser Demo)
 SEED_MAX = 999999
 
 RULE_KEYS = ("tight", "lowest", "random")

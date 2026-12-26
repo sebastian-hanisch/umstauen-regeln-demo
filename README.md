@@ -11,7 +11,7 @@ Beim Umstauen entscheidet **das Wohin**, wie oft man später wieder anfassen mus
 
 ## Modell
 
-Eine Bucht aus *s* Stapeln mit Höchsthöhe *H*; anfangs steht auf jedem Stapel dieselbe Zahl *ℓ* von Containern, und **H = ℓ + 2** (Annahme dieser Demo, nicht aus der Literatur). Die Abrufnummern 1 bis *N* = *s*·*ℓ* sind zufällig verteilt; 1 wird zuerst abgerufen, nur der oberste Container eines Stapels ist erreichbar. Liegt die nächste Nummer oben, wird sie ohne Kosten entnommen, sonst werden die Container darüber nacheinander (oberster zuerst) auf andere Stapel mit Platz gesetzt, jeder **Hub** kostet 1 (**restricted**: nur Container über dem gesuchten werden bewegt). Gezählt wird die Gesamtzahl der Hübe. Formal im Expander „📐 Mathematische Formulierung“.
+Eine Bucht aus *s* Stapeln mit Höchsthöhe *H*; anfangs steht auf jedem Stapel dieselbe Zahl *ℓ* von Containern, und **H = ℓ + 2** (Annahme dieser Demo). Die Abrufnummern 1 bis *N* = *s*·*ℓ* sind zufällig verteilt; 1 wird zuerst abgerufen, nur der oberste Container eines Stapels ist erreichbar. Liegt die nächste Nummer oben, wird sie ohne Kosten entnommen, sonst werden die Container darüber nacheinander (oberster zuerst) auf andere Stapel mit Platz gesetzt, jeder **Hub** kostet 1 (**restricted**: nur Container über dem gesuchten werden bewegt). Gezählt wird die Gesamtzahl der Hübe. Formal im Expander „📐 Mathematische Formulierung“.
 
 ## Methodik
 
@@ -57,7 +57,7 @@ Alle Zahlen sind Messungen an den festen Buchten 0 bis 99 je Einstellung (Python
 - **Restricted:** Es werden nur Container über dem gesuchten bewegt. Wer auch andere bewegen darf, kann Hübe sparen; hier nicht gemessen.
 - **Volle Buchten, Höchsthöhe = Lagen + 2.** Teilgefüllte Buchten und andere Höchsthöhen sind nicht gemessen; die Aussagen zu den Lagen gelten für diese Bauweise. Die Rangfolge der Regeln kann bei anderer Höchsthöhe anders ausfallen.
 - **Nur 3 bis 5 Stapel und 2 bis 4 Lagen.** Größere Buchten sind nicht gemessen; die Aussagen gelten nicht für Terminals mit Dutzenden Stapeln.
-- **Die Regel „Engste Passung“ ist hier selbst beschrieben.** Ob sie in der Literatur unter einem Namen steht, wurde nicht geprüft; die Demo behauptet keine Quelle.
+- **„Engste Passung“ ist der Name dieser Demo für eine bekannte Regel.** Bei vollständig bekannter Reihenfolge sind ihre beiden Fälle die der „Expected Minmax“-Regel bei [Galle u. a.](https://arxiv.org/abs/1703.04769) (Abschnitt 2.1.2), die dort an die MinMax-Regel von Caserta, Schwarze und Voß (2012) anknüpft und sie verallgemeinert.
 - **Zahlen aus Zufallsbuchten:** Größenordnungen aus 100 festen Buchten je Zelle, keine Messung an einem echten Terminal oder Lager. Die Buchten hängen von der Zufallsfolge von Python (`random.shuffle`) ab; bei einer anderen Python-Version könnten sie abweichen (die CI prüft die Zahlen unter Linux).
 
 ## Verifikation
