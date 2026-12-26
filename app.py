@@ -74,6 +74,17 @@ Weiter unten: die Abschnitte **🔬 Experiment** (100 feste Buchten, die Zahl de
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/wohin-mit-der-oberen-kiste-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Container stehen in Stapeln und werden in bekannter Reihenfolge abgeholt. Liegt der gesuchte nicht oben, müssen die darüber auf andere Stapel gesetzt werden, und jedes Umsetzen kostet. Wohin damit? Man kann den niedrigsten Stapel nehmen, einen zufälligen, oder auf die Abrufnummern schauen: den Container möglichst so ablegen, dass er niemandem im Weg liegt, und sonst dort, wo er erst spät wieder stört. Die Demo vergleicht diese Regeln mit dem bewiesen besten Vorgehen. In allen gerechneten Größen kommt ihm die Regel mit den Nummern im Mittel am nächsten. Sie erreicht es aber nicht in allen, weil sie nur den nächsten Handgriff bedenkt. Die Lager sind klein und zufällig erzeugt, an einem echten Terminal wurde nichts gemessen.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/wohin-mit-der-oberen-kiste-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert das Umstauen", expanded=True):
     st.markdown(
         """
@@ -216,6 +227,25 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/wohin-mit-der-oberen-kiste-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben ist eine Bucht aus Stapeln mit einer Höchsthöhe, deren Container Abrufnummern tragen (kleiner = früher abzurufen). Gesucht ist eine Folge mit möglichst wenigen Hüben, die die Bucht leert. Die drei Regeln wählen dafür bei jedem Hub den Zielstapel.
+
+| Symbol | Bedeutung |
+|---|---|
+| $s$, $H$ | Zahl der Stapel und Höchsthöhe eines Stapels |
+| $\ell$ | Zahl der Container je Stapel am Anfang (Lagen) |
+| $N$ | Zahl der Container; die Abrufnummern sind $1, \dots, N$ (1 wird zuerst abgerufen) |
+| $c$ | der Container, der gerade umgesetzt werden muss (bzw. seine Nummer) |
+| $m_j$ | kleinste Nummer auf Stapel $j$, also sein frühester Abruf ($\infty$, wenn er leer ist) |
+| blockierend | ein Container, unter dem im selben Stapel eine kleinere Nummer liegt |
+| Optimum | kleinste mögliche Zahl von Hüben |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/wohin-mit-der-oberen-kiste-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Gegeben:** eine Bucht aus $s$ Stapeln mit der Höchsthöhe $H$, anfangs jeder Stapel mit $\ell$ Containern, $H = \ell + 2$ (Annahme dieser Demo). Die Container tragen die Abrufnummern $1, \dots, N$ mit $N = s\ell$, die Nummer $k$ wird als $k$-te abgerufen.
