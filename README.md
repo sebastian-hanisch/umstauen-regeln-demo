@@ -1,7 +1,6 @@
 # Zielstapel wählen: Umstauen mit bekannter Abrufreihenfolge – Streamlit-Demo
 
-<!-- TODO nach dem Deploy: direkt hierher den Live-Link setzen (Leerzeile davor und danach):
-**[→ Demo live ausprobieren](https://sebastianhanisch-umstauen-regeln-demo.streamlit.app/)** -->
+**[→ Demo live ausprobieren](https://sebastianhanisch-umstauen-regeln-demo.streamlit.app/)**
 
 Erstes Stück der Konzepte-Reihe **„Umstauen: Untergrenze und Suche“** für die Website „Sebastian Hanisch – Operations Research und Machine Learning“. Eine Bucht aus Stapeln, eine vollständig bekannte Abrufreihenfolge: Liegt der nächste Container nicht oben, müssen die Container darüber auf andere Stapel. Die Demo vergleicht drei Regeln für den Zielstapel mit dem **bewiesenen Optimum**, an einer Bucht, an 100 festen Buchten je Einstellung und am kleinsten Gegenbeispiel. Das Optimum ist hier der Maßstab; wie man es berechnet und beweist, zeigen die folgenden Stücke der Reihe. Verwandt, aber ein anderes Problem, ist die Fall-Demo `stapelplanung-demo`: dort kommen Container laufend an und werden ungefähr zum geschätzten Zeitpunkt abgeholt (Einlagern), hier ist die Bucht gefüllt und die ganze Reihenfolge bekannt.
 
